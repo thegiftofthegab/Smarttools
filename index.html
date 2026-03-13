@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTools - All-in-One Online Tools</title>
+<meta name="description" content="SmartTools – Free all-in-one online calculators and converters. Includes health, finance, betting, and conversion tools. Mobile-friendly, fast, and easy to use for daily calculations.">
+<meta name="keywords" content="Calorie Calculator, BMI Calculator, Betting Calculator, Loan Calculator, Finance Tools, Free Online Tools, Currency Converter, Tip Calculator">
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f7f7f7;}
+header { background:#0077cc; color:white; padding:20px; text-align:center;}
+header h1 { margin:0; font-size:2em;}
+#searchBar { width:90%; max-width:500px; padding:10px; margin:20px auto; display:block; font-size:1em;}
+.tools-container { display:flex; flex-wrap:wrap; justify-content:center; padding:10px;}
+.tool { background:white; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.15); margin:10px; padding:20px; width:300px; display:block;}
+.tool h2 { margin-top:0; font-size:1.2em;}
+input, button, select, textarea { padding:8px; margin:5px 0; width:100%; box-sizing:border-box; font-size:1em;}
+button { background:#0077cc; color:white; border:none; cursor:pointer;}
+button:hover { background:#005fa3;}
+@media(max-width:600px){ .tool { width:90%; } }
+</style>
+</head>
+<body>
+<header>
+<h1>SmartTools</h1>
+<p>All-in-One Online Tools Hub</p>
+<input type="text" id="searchBar" placeholder="Search for a tool...">
+</header>
+<div class="tools-container" id="toolsContainer">
+
+<!-- Health & Fitness Tools -->
+<div class="tool" data-tool="Calorie Calculator">
+<h2>Calorie / Nutrition Calculator</h2>
+<p>Enter your weight, height, age, and activity level.</p>
+<input type="number" id="weight" placeholder="Weight (kg)">
+<input type="number" id="height" placeholder="Height (cm)">
+<input type="number" id="age" placeholder="Age (years)">
+<select id="activity">
+<option value="1.2">Sedentary</option>
+<option value="1.375">Lightly Active</option>
+<option value="1.55">Moderately Active</option>
+<option value="1.725">Very Active</option>
+<option value="1.9">Extra Active</option>
+</select>
+<button onclick="calculateCalories()">Calculate Calories</button>
+<p id="calorieResult"></p>
+</div>
+
+<div class="tool" data-tool="BMI Calculator">
+<h2>BMI Calculator</h2>
+<input type="number" id="bmiWeight" placeholder="Weight (kg)">
+<input type="number" id="bmiHeight" placeholder="Height (cm)">
+<button onclick="calculateBMI()">Calculate BMI</button>
+<p id="bmiResult"></p>
+</div>
+
+<div class="tool" data-tool="BMR Calculator">
+<h2>BMR Calculator</h2>
+<input type="number" id="bmrWeight" placeholder="Weight (kg)">
+<input type="number" id="bmrHeight" placeholder="Height (cm)">
+<input type="number" id="bmrAge" placeholder="Age (years)">
+<select id="bmrGender">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+<button onclick="calculateBMR()">Calculate BMR</button>
+<p id="bmrResult"></p>
+</div>
+
+<div class="tool" data-tool="Macro Split Calculator">
+<h2>Macro Split Calculator</h2>
+<input type="number" id="macroCalories" placeholder="Total Calories">
+<input type="number" id="proteinPct" placeholder="Protein %">
+<input type="number" id="fatPct" placeholder="Fat %">
+<button onclick="calculateMacros()">Calculate Macros</button>
+<p id="macroResult"></p>
+</div>
+
+<!-- Finance Tools -->
+<div class="tool" data-tool="Loan Calculator">
+<h2>Loan / Mortgage Calculator</h2>
+<input type="number" id="loanAmount" placeholder="Loan Amount ($)">
+<input type="number" id="loanInterest" placeholder="Interest Rate (%)">
+<input type="number" id="loanYears" placeholder="Years">
+<button onclick="calculateLoan()">Calculate Repayment</button>
+<p id="loanResult"></p>
+</div>
+
+<div class="tool" data-tool="Personal Loan Calculator">
+<h2>Personal Loan Calculator</h2>
+<input type="number" id="pLoanAmount" placeholder="Loan Amount ($)">
+<input type="number" id="pLoanInterest" placeholder="Interest Rate (%)">
+<input type="number" id="pLoanMonths" placeholder="Months">
+<button onclick="calculatePLoan()">Calculate Repayment</button>
+<p id="pLoanResult"></p>
+</div>
+
+<div class="tool" data-tool="Savings Calculator">
+<h2>Savings / Compound Interest Calculator</h2>
+<input type="number" id="savingsPrincipal" placeholder="Principal ($)">
+<input type="number" id="savingsRate" placeholder="Annual Interest Rate (%)">
+<input type="number" id="savingsYears" placeholder="Years">
+<button onclick="calculateSavings()">Calculate Savings</button>
+<p id="savingsResult"></p>
+</div>
+
+<!-- Betting Tools -->
+<div class="tool" data-tool="Betting Odds Calculator">
+<h2>Betting Payout / Odds Calculator</h2>
+<input type="number" id="stake" placeholder="Stake ($)">
+<input type="number" id="odds" placeholder="Decimal Odds">
+<button onclick="calculateBet()">Calculate Payout</button>
+<p id="betResult"></p>
+</div>
+
+<div class="tool" data-tool="Parlay Calculator">
+<h2>Parlay Calculator</h2>
+<textarea id="parlayOdds" placeholder="Enter decimal odds separated by commas"></textarea>
+<input type="number" id="parlayStake" placeholder="Stake ($)">
+<button onclick="calculateParlay()">Calculate Parlay Payout</button>
+<p id="parlayResult"></p>
+</div>
+
+<!-- Conversion Tools -->
+<div class="tool" data-tool="Currency Converter">
+<h2>Currency Converter</h2>
+<input type="number" id="currencyAmount" placeholder="Amount">
+<select id="currencyFrom">
+<option value="AUD">AUD</option>
+<option value="USD">USD</option>
+<option value="EUR">EUR</option>
+</select>
+<select id="currencyTo">
+<option value="USD">USD</option>
+<option value="AUD">AUD</option>
+<option value="EUR">EUR</option>
+</select>
+<button onclick="convertCurrency()">Convert</button>
+<p id="currencyResult"></p>
+</div>
+
+<div class="tool" data-tool="Unit Converter">
+<h2>Unit Converter</h2>
+<input type="number" id="unitInput" placeholder="Value">
+<select id="unitFrom">
+<option value="cm">Centimeters</option>
+<option value="m">Meters</option>
+<option value="km">Kilometers</option>
+</select>
+<select id="unitTo">
+<option value="cm">Centimeters</option>
+<option value="m">Meters</option>
+<option value="km">Kilometers</option>
+</select>
+<button onclick="convertUnit()">Convert</button>
+<p id="unitResult"></p>
+</div>
+
+<!-- Other Tools -->
+<div class="tool" data-tool="Tax Calculator">
+<h2>Australian Tax Calculator</h2>
+<input type="number" id="income" placeholder="Annual Income ($)">
+<button onclick="calculateTax()">Calculate Tax</button>
+<p id="taxResult"></p>
+</div>
+
+<div class="tool" data-tool="Tip Calculator">
+<h2>Tip Calculator</h2>
+<input type="number" id="billAmount" placeholder="Bill Amount ($)">
+<input type="number" id="tipPercent" placeholder="Tip %">
+<button onclick="calculateTip()">Calculate Tip</button>
+<p id="tipResult"></p>
+</div>
+
+<div class="tool" data-tool="Age Calculator">
+<h2>Age Calculator</h2>
+<input type="date" id="dob">
+<button onclick="calculateAge()">Calculate Age</button>
+<p id="ageResult"></p>
+</div>
+
+<div class="tool" data-tool="Time Zone Converter">
+<h2>Time Zone Converter</h2>
+<input type="datetime-local" id="timeInput">
+<select id="timeZoneFrom">
+<option value="Australia/Sydney">Sydney</option>
+<option value="America/New_York">New York</option>
+<option value="Europe/London">London</option>
+</select>
+<select id="timeZoneTo">
+<option value="Australia/Sydney">Sydney</option>
+<option value="America/New_York">New York</option>
+<option value="Europe/London">London</option>
+</select>
+<button onclick="convertTimeZone()">Convert Time</button>
+<p id="timeResult"></p>
+</div>
+
+</div>
+
+<script>
+// ===================== SEARCH FUNCTION =====================
+document.getElementById('searchBar').addEventListener('input', function() {
+    let filter = this.value.toLowerCase();
+    document.querySelectorAll('.tool').forEach(tool => {
+        let name = tool.getAttribute('data-tool').toLowerCase();
+        tool.style.display = name.includes(filter) ? 'block' : 'none';
+    });
+});
+
+// ===================== CALCULATORS =====================
+// Calorie
+function calculateCalories(){
+    let w = parseFloat(document.getElementById('weight').value);
+    let h = parseFloat(document.getElementById('height').value);
+    let a = parseFloat(document.getElementById('age').value);
+    let act = parseFloat(document.getElementById('activity').value);
+    let bmr = 10*w + 6.25*h - 5*a + 5;
+    let calories = bmr * act;
+    document.getElementById('calorieResult').innerText = `Approx Calories/day: ${Math.round(calories)}`;
+}
+
+// BMI
+function calculateBMI(){
+    let w = parseFloat(document.getElementById('bmiWeight').value);
+    let h = parseFloat(document.getElementById('bmiHeight').value)/100;
+    let bmi = w/(h*h);
+    document.getElementById('bmiResult').innerText = `BMI: ${bmi.toFixed(2)}`;
+}
+
+// BMR
+function calculateBMR(){
+    let w = parseFloat(document.getElementById('bmrWeight').value);
+    let h = parseFloat(document.getElementById('bmrHeight').value);
+    let a = parseFloat(document.getElementById('bmrAge').value);
+    let g = document.getElementById('bmrGender').value;
+    let bmr = g==='male'? 10*w + 6.25*h - 5*a +5 : 10*w +6.25*h -5*a -161;
+    document.getElementById('bmrResult').innerText = `BMR: ${Math.round(bmr)}`;
+}
+
+// Macro
+function calculateMacros(){
+    let cal = parseFloat(document.getElementById('macroCalories').value);
+    let p = parseFloat(document.getElementById('proteinPct').value)/100;
+    let f = parseFloat(document.getElementById('fatPct').value)/100;
+    let carbs = cal*(1-p-f);
+    document.getElementById('macroResult').innerText = `Protein: ${Math.round(cal*p)} cal, Fat: ${Math.round(cal*f)} cal, Carbs: ${Math.round(carbs)} cal`;
+}
+
+// Loan
+function calculateLoan(){
+    let P = parseFloat(document.getElementById('loanAmount').value);
+    let r = parseFloat(document.getElementById('loanInterest').value)/100/12;
+    let n = parseFloat(document.getElementById('loanYears').value)*12;
+    let payment = (P*r)/(1-Math.pow(1+r,-n));
+    document.getElementById('loanResult').innerText = `Monthly Repayment: $${payment.toFixed(2)}`;
+}
+
+// Personal Loan
+function calculatePLoan(){
+    let P = parseFloat(document.getElementById('pLoanAmount').value);
+    let r = parseFloat(document.getElementById('pLoanInterest').value)/100/12;
+    let n = parseFloat(document.getElementById('pLoanMonths').value);
+    let payment = (P*r)/(1-Math.pow(1+r,-n));
+    document.getElementById('pLoanResult').innerText = `Monthly Repayment: $${payment.toFixed(2)}`;
+}
+
+// Savings
+function calculateSavings(){
+    let P = parseFloat(document.getElementById('savingsPrincipal').value);
+    let r = parseFloat(document.getElementById('savingsRate').value)/100;
+    let n = parseFloat(document.getElementById('savingsYears').value);
+    let total = P * Math.pow(1+r, n);
+    document.getElementById('savingsResult').innerText = `Future Value: $${total.toFixed(2)}`;
+}
+
+// Betting
+function calculateBet(){
+    let stake = parseFloat(document.getElementById('stake').value);
+    let odds = parseFloat(document.getElementById('odds').value);
+    let payout = stake*odds;
+    document.getElementById('betResult').innerText = `Payout: $${payout.toFixed(2)}`;
+}
+
+function calculateParlay(){
+    let odds = document.getElementById('parlayOdds').value.split(',').map(Number);
+    let stake = parseFloat(document.getElementById('parlayStake').value);
+    let totalOdds = odds.reduce((acc,o)=>acc*o,1);
+    let payout = stake*totalOdds;
+    document.getElementById('parlayResult').innerText = `Parlay Payout: $${payout.toFixed(2)}`;
+}
+
+// Currency Converter (dummy static rates)
+function convertCurrency(){
+    let amt = parseFloat(document.getElementById('currencyAmount').value);
+    let from = document.getElementById('currencyFrom').value;
+    let to = document.getElementById('currencyTo').value;
+    let rates = {AUD:1, USD:0.65, EUR:0.60};
+    let result = amt/rates[from]*rates[to];
+    document.getElementById('currencyResult').innerText = `${amt} ${from} = ${result.toFixed(2)} ${to}`;
+}
+
+// Unit Converter
+function convertUnit(){
+    let val = parseFloat(document.getElementById('unitInput').value);
+    let from = document.getElementById('unitFrom').value;
+    let to = document.getElementById('unitTo').value;
+    let base = {cm:1, m:100, km:100000};
+    let converted = val*base[from]/base[to];
+    document.getElementById('unitResult').innerText = `${val} ${from} = ${converted} ${to}`;
+}
+
+// Tax Calculator (AU simplified)
+function calculateTax(){
+    let income = parseFloat(document.getElementById('income').value);
+    let tax = 0;
+    if(income<=18200) tax=0;
+    else if(income<=45000) tax=(income-18200)*0.19;
+    else if(income<=120000) tax=5092 + (income-45000)*0.325;
+    else if(income<=180000) tax=29467 + (income-120000)*0.37;
+    else tax=51667 + (income-180000)*0.45;
+    document.getElementById('taxResult').innerText = `Estimated Tax: $${tax.toFixed(2)}`;
+}
+
+// Tip Calculator
+function calculateTip(){
+    let bill = parseFloat(document.getElementById('billAmount').value);
+    let tip = parseFloat(document.getElementById('tipPercent').value)/100;
+    document.getElementById('tipResult').innerText = `Tip Amount: $${(bill*tip).toFixed(2)}`;
+}
+
+// Age Calculator
+function calculateAge(){
+    let dob = new Date(document.getElementById('dob').value);
+    let diff = new Date() - dob;
+    let age = Math.floor(diff / (1000*60*60*24*365.25));
+    document.getElementById('ageResult').innerText = `Age: ${age} years`;
+}
+
+// Time Zone Converter (simplified)
+function convertTimeZone(){
+    let input = new Date(document.getElementById('timeInput').value);
+    let from = document.getElementById('timeZoneFrom').value;
+    let to = document.getElementById('timeZoneTo').value;
+    let offset = { "Australia/Sydney":11, "America/New_York":-5, "Europe/London":0 };
+    let utc = input.getTime() + offset[from]*3600000;
+    let target = new Date(utc + offset[to]*3600000);
+    document.getElementById('timeResult').innerText = `Converted Time: ${target.toLocaleString()}`;
+}
+</script>
+</body>
+</html>
